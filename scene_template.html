@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: {{WIDTH}}px;
+    height: {{HEIGHT}}px;
+    overflow: hidden;
+    background: radial-gradient(circle at 25% 20%, #23201b 0%, #121110 68%, #090808 100%);
+    color: #f4efe6;
+    font-family: 'Noto Sans', 'DejaVu Sans', sans-serif;
+    position: relative;
+  }
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(244, 239, 230, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 239, 230, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle, transparent 52%, rgba(0, 0, 0, 0.72) 100%);
+  }
+  .layout-landscape {
+    position: relative; z-index: 2; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 84px 96px 150px 96px; gap: 64px;
+  }
+  .layout-portrait {
+    position: relative; z-index: 2; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding: 130px 64px 230px 64px; gap: 44px;
+  }
+  .dossier-card {
+    background: #efe7d6;
+    color: #1c1917;
+    padding: 22px 22px 34px 22px;
+    border-radius: 6px;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+    transform: rotate(-1.5deg);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .layout-landscape .dossier-card { width: 760px; }
+  .layout-portrait .dossier-card { width: 920px; }
+  .photo-frame {
+    width: 100%;
+    height: {{PHOTO_HEIGHT}}px;
+    background: #292524;
+    overflow: hidden;
+    border: 2px solid #292524;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: contrast(1.08) sepia(0.18);
+  }
+  .photo-fallback {
+    font-size: 32px; color: #d6ccc2; text-align: center; padding: 24px;
+  }
+  .card-meta {
+    margin-top: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 20px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #57534e;
+  }
+  .stamp {
+    position: absolute; top: -22px; right: -18px;
+    border: 5px solid #b91c1c;
+    color: #b91c1c;
+    background: rgba(239, 231, 214, 0.94);
+    padding: 8px 20px;
+    font-size: 24px; font-weight: 900; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transform: rotate(7deg);
+    border-radius: 4px;
+  }
+  .info-panel {
+    display: flex; flex-direction: column; gap: 24px;
+    flex: 1; width: 100%;
+  }
+  .chapter-tag {
+    display: inline-block; align-self: flex-start;
+    background: #b91c1c; color: #fff;
+    padding: 8px 18px; border-radius: 4px;
+    font-size: 22px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .headline {
+    font-size: {{HEADLINE_SIZE}}px;
+    font-weight: 800; line-height: 1.18;
+    color: #faf7f0;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.5);
+  }
+  .big-stat-box {
+    border-left: 8px solid #f59e0b;
+    padding: 12px 26px;
+    background: rgba(245, 158, 11, 0.1);
+  }
+  .big-stat {
+    font-size: {{STAT_SIZE}}px;
+    font-weight: 900; color: #fbbf24; line-height: 1.05;
+  }
+  .caption-bar {
+    position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+    z-index: 5; width: 88%;
+    background: rgba(10, 10, 10, 0.84);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 14px;
+    padding: 20px 32px;
+    text-align: center;
+    font-size: {{CAPTION_SIZE}}px;
+    font-weight: 700; line-height: 1.38;
+    color: #fff;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="vignette"></div>
+
+  <div class="{{LAYOUT_CLASS}}">
+    <div class="dossier-card">
+      {{STAMP_HTML}}
+      <div class="photo-frame">
+        {{IMG_HTML}}
+      </div>
+      <div class="card-meta">
+        <span>ARCHIVE FILE // {{BEAT_NUM}}</span>
+        <span>{{TOPIC_SHORT}}</span>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="chapter-tag">{{CHAPTER_LABEL}}</div>
+      <div class="headline">{{HEADLINE}}</div>
+      {{STAT_HTML}}
+    </div>
+  </div>
+
+  <div class="caption-bar">{{CAPTION}}</div>
+</body>
+</html>
